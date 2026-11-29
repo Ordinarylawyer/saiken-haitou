@@ -48,5 +48,15 @@ t('公開しない語をリポジトリに書かない', () => {
     for (const w of words) assert.ok(!src.includes(w), `${path.relative(root, f)} に公開しない語があります`);
   }
 });
-console.log(`privacy: ${5 - fail} passed, ${fail} failed`);
+t('OGP：カードの画像が自分の公開ページにあり、大きいカードで出す', () => {
+  const og = (prop) => { const m = html.match(new RegExp(`<meta property="${prop}" content="([^"]+)">`)); return m && m[1]; };
+  const base = 'https://ordinarylawyer.github.io/saiken-haitou/';
+  assert.equal(og('og:url'), base);
+  const img = og('og:image');
+  assert.ok(img && img.startsWith(base), 'og:image が公開ページの画像を指していません');
+  assert.ok(fs.existsSync(path.join(root, 'site', img.slice(base.length))), `site/${img.slice(base.length)} がありません`);
+  assert.ok(og('og:title') && og('og:description'));
+  assert.match(html, /<meta name="twitter:card" content="summary_large_image">/);
+});
+console.log(`privacy: ${6 - fail} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
