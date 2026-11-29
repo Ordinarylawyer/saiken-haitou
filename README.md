@@ -41,7 +41,7 @@
 
 ## 入力を外に出さないために
 
-- 計算と Excel の作成は、すべてブラウザの中で行います。`index.html` の CSP で外部との通信を禁止しています（`connect-src 'none'` など）。
+- 計算と Excel の作成は、すべてブラウザの中で行います。`site/index.html` の CSP で外部との通信を禁止しています（`connect-src 'none'` など）。
 - 外部の CDN・フォント・アクセス解析、ブラウザの保存領域（localStorage など）・Cookie は使いません。
 - これらは `tests/privacy.mjs` で確かめています。
 
@@ -49,6 +49,8 @@
 
 | 場所 | 内容 |
 |---|---|
+| `.github/workflows/` | GitHub Actions。`pages.yml` は main への push で検査してから `site/` を GitHub Pages に公開し、`check.yml` は PR とブランチへの push で検査する |
+| `site/og-image.png` | X などに URL を貼ったときのカードの画像（1280×640。元は `tools/icon/social-preview.svg`） |
 | `site/js/engine/haitou.js` | 計算エンジン（画面から独立。Node のテストでも同じものを使う） |
 | `site/js/app/` | 画面、配当表（HTML）、印刷のページ組み、Excel 出力 |
 | `site/vendor/jszip.min.js` | JSZip 3.10.1（MIT。Excel の作成に使う） |
@@ -60,6 +62,7 @@
 | `docs/設例の計算過程.md`・`.pdf` | 設例ごとの計算の過程（入力・算式・部分ごとの配分・結果）。PDF は設例ごとに改頁し、目次としおりを付けている |
 | `tools/examples_doc.mjs`・`tools/examples_notes.mjs` | 設例の計算過程の Markdown を作る（`node tools/examples_doc.mjs`。表は設例をエンジンで計算して作り、解説の算式も検算する。テストで最新かを確かめる） |
 | `tools/examples_pdf.py` | 設例の計算過程の PDF を作る（`python3 tools/examples_pdf.py`。markdown・pypdf・playwright と Chrome、日本語フォントを使う） |
+| `tools/icon/` | アイコン（`icon.svg`）と、SNS 用のプレビュー画像（`social-preview.svg`・`.png`。リポジトリの Social preview にも使う） |
 
 ## 誤りの報告・改善の提案
 
