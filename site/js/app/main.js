@@ -127,10 +127,10 @@
   // ---------------------------------------------------------------
   const val = (p) => { const v = getPath(p); return v == null ? '' : v; };
   const inp = (p, label, cls = '', type = 'text', extra = '') =>
-    `<label class="field ${cls}"><span class="label">${label}</span><input class="in${type === 'num' ? ' num' : ''}" ${type === 'num' ? 'inputmode="numeric"' : `type="${type}"`} data-bind="${p}" value="${esc(val(p))}" ${extra}></label>`;
-  const chk = (p, label) => `<label class="chk"><input type="checkbox" data-bind="${p}" ${getPath(p) ? 'checked' : ''}> ${label}</label>`;
+    `<label class="field ${cls}"><span class="label">${label}</span><input class="in${type === 'num' ? ' num' : ''}" ${type === 'num' ? 'inputmode="numeric"' : `type="${type}"`} data-bind="${esc(p)}" value="${esc(val(p))}" ${extra}></label>`;
+  const chk = (p, label) => `<label class="chk"><input type="checkbox" data-bind="${esc(p)}" ${getPath(p) ? 'checked' : ''}> ${label}</label>`;
   const sel = (p, label, opts, rerender = false) =>
-    `<label class="field"><span class="label">${label}</span><select class="in" data-bind="${p}" ${rerender ? 'data-rerender="1"' : ''}>${
+    `<label class="field"><span class="label">${label}</span><select class="in" data-bind="${esc(p)}" ${rerender ? 'data-rerender="1"' : ''}>${
       opts.map(([v, t]) => `<option value="${esc(v)}" ${String(val(p)) === String(v) ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select></label>`;
 
   // ---------------------------------------------------------------
@@ -640,9 +640,9 @@ ${r.regions.map((g) => `<tr><td>${g.deposit === 'sale' ? '売得金' : (g.deposi
 <p class="hint">供託の事由が消滅したときの配当を計算します。「配当できなくなった」「債権額を減らす」は配当異議の申出をしなかった債権者のためにも配当表を変更し（92条2項）、「債権者間の配当異議」は原告と被告の間だけで解決します（個別的・相対的解決。最判平6.7.14民集48巻5号1109頁）。</p>
 ${heldRows.map((x) => { const q = (k) => `additional.decisions.${x.id}.${k}`; const dc = add.decisions[x.id] || {}; return `<div class="sub-card"><strong>${esc(x.payee)}（${esc(x.label)}）留保額 ${HT.yen(x.held)}円</strong>
 <div class="grid">
-<label class="field"><span class="label">結果</span><select class="in" data-bind="${q('outcome')}" data-rerender="1">${[['', '引き続き留保'], ['pay', '留保額を支払う（本案勝訴・異議の取下げ等）'], ['void', '配当できなくなった（全員のため変更）'], ['reduce', '債権額を減らす（全員のため変更）'], ['relative', '債権者間の配当異議で債権額が減った（相対的）']].map(([v, t]) => `<option value="${v}" ${(dc.outcome || '') === v ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select></label>
-${dc.outcome === 'reduce' || dc.outcome === 'relative' ? `<label class="field"><span class="label">認められた債権額（円）</span><input class="in num" inputmode="numeric" data-bind="${q('amount')}" value="${esc(dc.amount || '')}"></label>` : ''}
-${dc.outcome === 'relative' ? `<label class="field"><span class="label">異議の原告</span><select class="in" data-bind="${q('plaintiff')}">${[['', '（選ぶ）']].concat(claimOpts.filter(([id]) => id !== x.id)).map(([v, t]) => `<option value="${esc(v)}" ${(dc.plaintiff || '') === v ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select></label>` : ''}
+<label class="field"><span class="label">結果</span><select class="in" data-bind="${esc(q('outcome'))}" data-rerender="1">${[['', '引き続き留保'], ['pay', '留保額を支払う（本案勝訴・異議の取下げ等）'], ['void', '配当できなくなった（全員のため変更）'], ['reduce', '債権額を減らす（全員のため変更）'], ['relative', '債権者間の配当異議で債権額が減った（相対的）']].map(([v, t]) => `<option value="${v}" ${(dc.outcome || '') === v ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select></label>
+${dc.outcome === 'reduce' || dc.outcome === 'relative' ? `<label class="field"><span class="label">認められた債権額（円）</span><input class="in num" inputmode="numeric" data-bind="${esc(q('amount'))}" value="${esc(dc.amount || '')}"></label>` : ''}
+${dc.outcome === 'relative' ? `<label class="field"><span class="label">異議の原告</span><select class="in" data-bind="${esc(q('plaintiff'))}">${[['', '（選ぶ）']].concat(claimOpts.filter(([id]) => id !== x.id)).map(([v, t]) => `<option value="${esc(v)}" ${(dc.plaintiff || '') === v ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select></label>` : ''}
 </div></div>`; }).join('')}
 <div class="grid"><label class="field"><span class="label">追加配当の期日</span><input class="in" type="date" data-bind="additional.date" value="${esc(add.date || '')}"></label></div>
 <p class="hint">留保していた供託金に付いた供託利息は含めていません。</p>
@@ -698,7 +698,7 @@ ${regions}`;
       state.fund.deposits.forEach((d) => { if (state.fund.kind !== 'mixed') d.debtKind = prev; });
     }
     setPath(path, el.type === 'checkbox' ? el.checked : el.value);
-    if (/^procedureCosts\.\d+\.items\.\d+\.amount$/.test(path)) { schedule(); clearTimeout(costTimer); costTimer = setTimeout(() => { const f = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.bind : null; renderForm(); if (f) { const e2 = document.querySelector(`[data-bind="${f}"]`); if (e2) { e2.focus(); const v = e2.value; e2.setSelectionRange && e2.setSelectionRange(v.length, v.length); } } }, 400); return; }
+    if (/^procedureCosts\.\d+\.items\.\d+\.amount$/.test(path)) { schedule(); clearTimeout(costTimer); costTimer = setTimeout(() => { const f = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.bind : null; renderForm(); if (f) { const e2 = document.querySelector(`[data-bind="${CSS.escape(f)}"]`); if (e2) { e2.focus(); const v = e2.value; e2.setSelectionRange && e2.setSelectionRange(v.length, v.length); } } }, 400); return; }
     if (el.dataset.rerender || path === 'costStatement' || path.endsWith('.taxSeizure') || path.endsWith('.mixed') || path.endsWith('.preservation') || path.endsWith('.stayed') || path === 'agreement.enabled') renderForm();
     schedule();
   });
