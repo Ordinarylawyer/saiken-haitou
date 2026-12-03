@@ -17,7 +17,8 @@ const wareki = (s) => {
   const [d, t] = String(s).split('T');
   return HT.wareki(d) + (t ? ` ${t.slice(0, 5)}` : '');
 };
-const esc = (s) => String(s == null ? '' : s).replace(/\|/g, '\\|');
+// 表のセルに入れる文字：\ を先に \\ にしてから | を \| にする（改行は空白にする）
+const esc = (s) => String(s == null ? '' : s).replace(/\\/g, '\\\\').replace(/\|/g, '\\|').replace(/\r?\n/g, ' ');
 const RONTEN_SECTIONS = { 1: '第1 手続の分岐と配当加入', 2: '第2 仮差押えを原因とする供託', 3: '第3 配当原資と区画', 4: '第4 順位', 5: '第5 扶養義務等債権', 6: '第6 仮差押えと本執行への移行', 7: '第7 債権額・充当・端数・配当表の記載', 8: '第8 継続的給付と回次の繰越', 9: '第9 特殊な場面' };
 // GitHub の見出しのアンカー（記号を除き、空白を - にする）
 const slug = (h) => h.trim().toLowerCase().replace(/[^\p{L}\p{M}\p{N}\p{Pc} -]/gu, '').replace(/ /g, '-');
