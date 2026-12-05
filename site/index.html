@@ -40,6 +40,18 @@
   <div id="form" class="form-col"><noscript>JavaScript を有効にしてください。</noscript></div>
   <div class="result-col"><section class="card result"><h2>配当表</h2><div id="result"></div></section></div>
 </main>
+<section class="site-about" aria-labelledby="site-about-h">
+  <h2 id="site-about-h">このアプリについて</h2>
+  <p>債権執行の配当額を計算し、実務の書式で配当表（弁済金交付計算書）を作る Web アプリです。</p>
+  <ul>
+    <li>一般債権・扶養義務等債権・一般先取特権・担保権（抵当権の物上代位・債権質権・特別の先取特権）・租税・公課・仮差押えを扱います。</li>
+    <li>給料等の差押えの範囲の違い（1/4・1/2、33万円の調整、国税徴収法76条の範囲）と、参加者の少ない部分から先に配る計算に対応します。</li>
+    <li>担保権と租税の優劣と、優劣が循環する場合の国税徴収法26条の計算をします。</li>
+    <li>供託ごとの配当加入と配当加入等の状況表、手続費用計算書も作れます。</li>
+  </ul>
+  <p>計算の考え方と使い方は <a href="https://github.com/Ordinarylawyer/saiken-haitou" target="_blank" rel="noopener noreferrer">GitHub のリポジトリ</a>にあります。入力した情報はブラウザの外に送りません。</p>
+  <p class="site-about-more">ほかのアプリ：<a href="https://ordinarylawyer.github.io/" target="_blank" rel="noopener noreferrer">民事実務の Web アプリ（一覧）</a></p>
+</section>
 <div id="print-pages" class="pp"></div>
 <p class="license noprint">© 2026 Ordinarylawyer ／ プログラム: MIT License ／ 同梱: JSZip 3.10.1（<a href="vendor/jszip.LICENSE.md" target="_blank" rel="noopener noreferrer">MIT</a>） ／ <a href="https://github.com/Ordinarylawyer/saiken-haitou" target="_blank" rel="noopener noreferrer">GitHub（ソース・誤りの報告・改善の提案）</a> ／ 計算の結果は、利用者の責任で確かめてから使ってください。</p>
 <script src="js/engine/haitou.js"></script>
