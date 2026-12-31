@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>債権執行 配当計算</title>
+<title>債権執行 配当計算 ― 配当表（弁済金交付計算書）の作成</title>
 <meta name="description" content="債権執行の配当額を計算し、配当表（弁済金交付計算書）を作ります。ブラウザの中だけで動き、入力した情報をどこにも送りません。">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
@@ -26,7 +26,7 @@
 </head>
 <body>
 <header class="top">
-  <div class="brand"><img src="favicon.svg" alt="" width="34" height="34">債権執行 配当計算</div>
+  <h1 class="brand"><img src="favicon.svg" alt="" width="34" height="34">債権執行 配当計算</h1>
   <div class="right noprint">
     <button class="btn light" data-act="openTpl">テンプレート・設例</button>
     <a class="btn light" href="https://github.com/Ordinarylawyer/saiken-haitou/blob/main/docs/%E8%AB%96%E7%82%B9%E6%95%B4%E7%90%86.md" target="_blank" rel="noopener noreferrer" title="論点ごとの結論・根拠（条文・判例・文献）・設例">計算の考え方</a>
@@ -41,9 +41,22 @@
   <div id="form" class="form-col"><noscript>JavaScript を有効にしてください。</noscript></div>
   <div class="result-col"><section class="card result"><h2>配当表</h2><div id="result"></div></section></div>
 </main>
-<section class="site-about" aria-labelledby="site-about-h">
+<section class="site-about" aria-labelledby="site-about-h" itemscope itemtype="https://schema.org/WebApplication">
+  <meta itemprop="name" content="債権執行 配当計算">
+  <meta itemprop="url" content="https://ordinarylawyer.github.io/saiken-haitou/">
+  <meta itemprop="applicationCategory" content="BusinessApplication">
+  <meta itemprop="operatingSystem" content="All">
+  <meta itemprop="inLanguage" content="ja">
+  <meta itemprop="isAccessibleForFree" content="true">
+  <span itemprop="offers" itemscope itemtype="https://schema.org/Offer"><meta itemprop="price" content="0"><meta itemprop="priceCurrency" content="JPY"></span>
+  <nav aria-label="パンくずリスト">
+    <ol class="site-crumbs" itemscope itemtype="https://schema.org/BreadcrumbList">
+      <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><a itemprop="item" href="https://ordinarylawyer.github.io/" target="_blank" rel="noopener noreferrer"><span itemprop="name">民事実務の Web アプリ</span></a><meta itemprop="position" content="1"></li>
+      <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><span itemprop="name">債権執行 配当計算</span><meta itemprop="item" content="https://ordinarylawyer.github.io/saiken-haitou/"><meta itemprop="position" content="2"></li>
+    </ol>
+  </nav>
   <h2 id="site-about-h">このアプリについて</h2>
-  <p>債権執行の配当額を計算し、実務の書式で配当表（弁済金交付計算書）を作る Web アプリです。</p>
+  <p itemprop="description">債権執行の配当額を計算し、実務の書式で配当表（弁済金交付計算書）を作る Web アプリです。</p>
   <ul>
     <li>一般債権・扶養義務等債権・一般先取特権・担保権（抵当権の物上代位・債権質権・特別の先取特権）・租税・公課・仮差押えを扱います。</li>
     <li>給料等の差押えの範囲の違い（1/4・1/2、33万円の調整、国税徴収法76条の範囲）と、参加者の少ない部分から先に配る計算に対応します。</li>
